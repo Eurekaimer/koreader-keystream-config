@@ -1,13 +1,14 @@
 --[[--
 Adds Vim/Sioyek-style keyboard navigation to KOReader desktop.
 
-Reader Ctrl+J/K pans 30% of the screen in scroll mode and turns one page in
-page mode/PDFs. History keeps per-book letter shortcuts except reserved `f`,
-adds Ctrl+J/K list paging, and uses `f` to return to the File Browser. The
-File Manager reserves `h` for opening History while keeping its other per-item
-letter shortcuts. TOC also supports Ctrl+J/K list paging. The top reader menu
-supports j/k focus movement, h to go back, and l to select. Reader r opens the
-native custom-title editor for the current document.
+Reader j/k pans a small step; Shift+J/K, Ctrl+D/U, Ctrl+J/K and Space pan 35%
+of the screen in scroll mode and turn one page in page mode/PDFs. History
+keeps per-book letter shortcuts except reserved `f`, adds Ctrl+J/K list
+paging, and uses `f` to return to the File Browser. The File Manager reserves
+`h` for opening History while keeping its other per-item letter shortcuts.
+TOC also supports Ctrl+J/K list paging. The top reader menu supports j/k focus
+movement, h to go back, and l to select. Reader r opens the native
+custom-title editor for the current document.
 
 @module koplugin.VimKeys
 --]]--
@@ -205,6 +206,8 @@ function VimKeys:init()
     if self.ui.document then
         self.key_events = {
             VimKeysSpaceScrollDown = { { " " } },
+            VimKeysShiftScrollDown = { { "Shift", "J" } },
+            VimKeysShiftScrollUp = { { "Shift", "K" } },
         }
         self:installTocBindings()
         self:installReaderMenuBindings()
@@ -395,6 +398,13 @@ function VimKeys:onVimKeysSpaceScrollDown()
     return self:onScrollStepDown()
 end
 
+function VimKeys:onVimKeysShiftScrollDown()
+    return self:onScrollStepDown()
+end
+
+function VimKeys:onVimKeysShiftScrollUp()
+    return self:onScrollStepUp()
+end
 
 function VimKeys:onScrollStepUp()
     self:scrollStep(-1)

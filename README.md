@@ -6,7 +6,7 @@
 
 ## 功能
 
-- 阅读器：`j` / `k` 小幅滚动，`Space` / `Ctrl+J` 向下滚动屏幕高度的 35%，`Ctrl+K` 向上滚动 35%；PDF 或翻页模式中改为下一页 / 上一页。
+- 阅读器：`j` / `k` 小幅滚动；`Shift+J` / `Ctrl+D` / `Ctrl+J` / `Space` 向下滚动屏幕高度的 35%，`Shift+K` / `Ctrl+U` / `Ctrl+K` 向上滚动 35%；PDF 或翻页模式中改为下一页 / 上一页。
 - 阅读器：`h` 打开阅读历史，`f` 返回文件管理器，`m` 打开上方主菜单，`p` 显示/隐藏富信息状态栏，`r` 编辑当前文档的 KOReader 自定义书名，`t` 打开目录，`b` 打开书签，`q` 退出。
 - 历史记录：保留每本书的字母快捷键；`Ctrl+J` / `Ctrl+K` 翻页；保留 `f` / `Ctrl+F` 返回文件管理器。
 - 文件管理器：`h` 打开历史记录，同时保留其他文件条目的字母快捷键。
@@ -83,6 +83,8 @@ ECDICT `c1643ac` 的 50 MiB 压缩包，校验 SHA-256 后流式生成 3,402,564
 | 上下文 | 按键 | KOReader 动作 |
 |---|---|---|
 | 阅读器 | `j` / `k` | `key_down` / `key_up` |
+| 阅读器 | `Shift+J` / `Shift+K` | 插件内置：`scroll_step_down` / `scroll_step_up` |
+| 阅读器 | `Ctrl+D` / `Ctrl+U` | `scroll_step_down` / `scroll_step_up` |
 | 阅读器 | `Ctrl+J` / `Ctrl+K` | `scroll_step_down` / `scroll_step_up` |
 | 阅读器 | `Space` | `scroll_step_down` |
 | 阅读器 | `h` | `history` |
@@ -96,11 +98,11 @@ ECDICT `c1643ac` 的 50 MiB 压缩包，校验 SHA-256 后流式生成 3,402,564
 | 书名编辑器 | `Ctrl+Q` / `Ctrl+S` / Enter | 取消 / 保存 / 保存 |
 | 书名编辑器 | 普通 `q` / `s` | 输入字面小写字符 |
 | 书名编辑器 | `Ctrl+E` / `Ctrl+I` | 英文直输 / 启用 Fcitx IME |
-| 文件管理器 | `Ctrl+J` / `Ctrl+K` | 下一页 / 上一页 |
+| 文件管理器 | `Ctrl+D` / `Ctrl+U` / `Ctrl+J` / `Ctrl+K` | 下一页 / 上一页 |
 | 上方主菜单 | `j` / `k` | 下一项 / 上一项 |
 | 上方主菜单 | `h` / `l` | 返回 / 进入 |
 
-KOReader 写入配置时使用的 `alt_plus_j` 等字段名是其内部存储格式；不同设备的修饰键映射可能不同。优先通过界面生成绑定，不要根据字段名推测实体按键。
+KOReader 写入配置时使用的 `alt_plus_j` 等字段名是其内部存储格式；不同设备的修饰键映射可能不同。优先通过界面生成绑定，不要根据字段名推测实体按键。`Shift+J` / `Shift+K` 由插件直接注册按键事件，因为原版 Hotkeys 界面不提供 Shift+字母组合；`Ctrl+D` / `Ctrl+U` 在 `hotkeys.lua` 中显式绑定到滚动动作，替换了 KOReader 默认的 `Ctrl+D` 字典查询。
 
 重启 KOReader 后，在“工具 → 更多工具 → 插件管理”中确认 **Vim Keys** 已启用。
 

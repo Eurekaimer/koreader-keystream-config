@@ -80,13 +80,13 @@ File Manager 使用同一套字母条目机制。插件从文件条目快捷键�
 
 ## 滚动语义
 
-`scrollStep(direction)` 按文档类型分流：
+`scrollStep(direction)` 由 `Ctrl+J/K`、`Ctrl+D/U`（`hotkeys.lua` 的 `alt_plus_*` 绑定到 Dispatcher 动作）以及 `Shift+J/K`、`Space`（插件自身的 `key_events`）触发，并按文档类型分流：
 
-- 可重排文档、连续滚动模式：以阅读区域高度 `ui.dimen.h` 的 30% 调整当前位置；
+- 可重排文档、连续滚动模式：以阅读区域高度 `ui.dimen.h` 的 35% 调整当前位置；
 - 可重排文档、翻页模式：调用 `onGotoViewRel(±1)`；
 - PDF/DjVu 等分页文档：调用分页模块的 `onGotoViewRel(±1)`。
 
-因此同一组 Ctrl+J/K 在 EPUB 中表现为小于一屏的连续滚动，在 PDF 中表现为单页翻转。
+因此同一组快捷键在 EPUB 中表现为小于一屏的连续滚动，在 PDF 中表现为单页翻转。`Shift+J/K` 只能由插件处理，因为原版 Hotkeys 插件不注册 Shift+字母事件；`Ctrl+D` 原版默认是 `dictionary_lookup`，配置必须显式改写 `alt_plus_d`，`Ctrl+U` 则补上 `alt_plus_u`。
 
 ## 字体补丁
 
@@ -106,8 +106,8 @@ File Manager 使用同一套字母条目机制。插件从文件条目快捷键�
 每次升级 KOReader 后至少验证：
 
 1. 启动日志包含 `RD loaded plugin vimkeys`，且没有 Lua traceback；
-2. EPUB 连续模式中 Ctrl+J/K 各移动约 30% 屏幕；
-3. PDF 中 Ctrl+J/K 各翻一页；
+2. EPUB 连续模式中 Shift+J/K、Ctrl+D/U、Ctrl+J/K 各移动约 35% 屏幕，Space 向下移动约 35% 屏幕；
+3. PDF 中 Shift+J/K、Ctrl+D/U、Ctrl+J/K 各翻一页；
 4. 阅读器按 `h` 打开 History，History 的字母选书仍有效；
 5. History 中 Ctrl+J/K 翻页，`f` 返回 File Manager；
 6. File Manager 中 `h` 打开 History；

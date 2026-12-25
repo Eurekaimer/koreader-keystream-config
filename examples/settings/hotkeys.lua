@@ -2,6 +2,9 @@
 -- Back up and merge with an existing hotkeys.lua instead of overwriting it.
 return {
     ["hotkeys_fm"] = {
+        ["alt_plus_d"] = {
+            ["key_right_page_forward"] = true,
+        },
         ["alt_plus_h"] = {
             ["history"] = true,
         },
@@ -11,8 +14,14 @@ return {
         ["alt_plus_k"] = {
             ["key_right_page_back"] = true,
         },
+        ["alt_plus_u"] = {
+            ["key_right_page_back"] = true,
+        },
     },
     ["hotkeys_reader"] = {
+        ["alt_plus_d"] = {
+            ["scroll_step_down"] = true,
+        },
         ["alt_plus_f"] = {
             ["filemanager"] = true,
         },
@@ -23,6 +32,9 @@ return {
             ["scroll_step_down"] = true,
         },
         ["alt_plus_k"] = {
+            ["scroll_step_up"] = true,
+        },
+        ["alt_plus_u"] = {
             ["scroll_step_up"] = true,
         },
         ["b"] = {
